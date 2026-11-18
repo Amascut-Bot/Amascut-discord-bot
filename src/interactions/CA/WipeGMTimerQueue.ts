@@ -4,7 +4,7 @@ import CAQueueHandler from '../../modules/CAQueueHandler';
 
 export default class WipeGMTimerQueue extends BotInteraction {
     get name() {
-        return 'wipe-gmtimer-queue';
+        return 'wipe_gmtimer_queue';
     }
 
     get description() {
