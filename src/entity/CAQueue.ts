@@ -1,6 +1,6 @@
 import { Column, Entity, PrimaryColumn } from 'typeorm';
 
-export type CAQueueType = 'uo' | '4k' | 'perf' | 'gmtimer';
+export type CAQueueType = 'uo' | '4k' | 'perf' | 'gmtimer' | 'other';
 
 @Entity()
 export class CAQueue {

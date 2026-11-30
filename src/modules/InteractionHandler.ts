@@ -137,7 +137,7 @@ export default class InteractionHandler extends EventEmitter {
                 if (!command) return;
 
                 if (interaction.isChatInputCommand() && command.permissions === 'CAHELPER') {
-                    if (!['next_4k', 'next_uo', 'next_perf', 'next_gmtimer'].includes(command.name)) {
+                    if (!['next-4k', 'next-uo', 'next-perf', 'next-gmtimer', 'next-other'].includes(command.name)) {
                         const options = CAQueueHandler.formatCommandOptions(interaction.options.data);
                         void CAQueueHandler.logInteraction(
                             this.client,
