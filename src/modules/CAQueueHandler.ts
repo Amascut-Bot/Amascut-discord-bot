@@ -63,7 +63,7 @@ export default class CAQueueHandler {
         const logs = [
             CAQueueHandler.logInteraction(client, interaction, action, client.channelIds.calogs, details),
         ];
-        if (interaction.commandName === 'next_uo') {
+        if (interaction.commandName.startsWith('next_')) {
             logs.push(CAQueueHandler.logInteraction(client, interaction, action, client.channelIds.nextlogs, details));
         }
         await Promise.all(logs);
