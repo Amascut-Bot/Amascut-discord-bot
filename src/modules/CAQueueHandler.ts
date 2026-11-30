@@ -63,7 +63,7 @@ export default class CAQueueHandler {
         const logs = [
             CAQueueHandler.logInteraction(client, interaction, action, client.channelIds.calogs, details),
         ];
-        if (interaction.commandName.startsWith('next_')) {
+        if (interaction.commandName.startsWith('next-')) {
             logs.push(CAQueueHandler.logInteraction(client, interaction, action, client.channelIds.nextlogs, details));
         }
         await Promise.all(logs);
@@ -78,11 +78,11 @@ export default class CAQueueHandler {
     }
 
     static isQueueButton(id: string) {
-        return id === CAQueueHandler.legacyButtonId || /^caqueue:(uo|4k|perf|gmtimer):signup$/.test(id);
+        return id === CAQueueHandler.legacyButtonId || /^caqueue:(uo|4k|perf|gmtimer|other):signup$/.test(id);
     }
 
     static isQueueToggleButton(id: string) {
-        return /^caqueue:(uo|4k|perf|gmtimer):toggle$/.test(id);
+        return /^caqueue:(uo|4k|perf|gmtimer|other):toggle$/.test(id);
     }
 
     static createEmbed(queue: CAQueue) {
@@ -526,11 +526,20 @@ export default class CAQueueHandler {
                 return 'Perfect';
             case 'gmtimer':
                 return 'GM Timer';
+            case 'other':
+                return 'Other CA';
         }
     }
 
     private static getQueueNotificationLabel(queueType: CAQueueType) {
-        return queueType === 'gmtimer' ? 'GM timer' : `${queueType.toUpperCase()} kill`;
+        switch (queueType) {
+            case 'gmtimer':
+                return 'GM timer';
+            case 'other':
+                return 'Other CA';
+            default:
+                return `${queueType.toUpperCase()} kill`;
+        }
     }
 
     private static getQueueName(queueType: CAQueueType) {
@@ -543,6 +552,8 @@ export default class CAQueueHandler {
                 return 'Perfect';
             case 'gmtimer':
                 return 'GM Timer';
+            case 'other':
+                return 'Other CA';
         }
     }
 
@@ -556,6 +567,8 @@ export default class CAQueueHandler {
                 return 'Perfect Combat Achievement is not currently being hosted';
             case 'gmtimer':
                 return 'GM timer is not currently being hosted';
+            case 'other':
+                return 'Other CA is not currently being hosted';
         }
     }
 }

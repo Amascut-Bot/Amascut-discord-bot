@@ -4,7 +4,7 @@ import CAQueueHandler from '../../modules/CAQueueHandler';
 
 export default class NextGMTimer extends BotInteraction {
     get name() {
-        return 'next_gmtimer';
+        return 'next-gmtimer';
     }
 
     get description() {

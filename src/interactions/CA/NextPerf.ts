@@ -4,7 +4,7 @@ import CAQueueHandler from '../../modules/CAQueueHandler';
 
 export default class NextPerf extends BotInteraction {
     get name() {
-        return 'next_perf';
+        return 'next-perf';
     }
 
     get description() {

@@ -4,7 +4,7 @@ import CAQueueHandler from '../../modules/CAQueueHandler';
 
 export default class NextUO extends BotInteraction {
     get name() {
-        return 'next_uo';
+        return 'next-uo';
     }
 
     get description() {

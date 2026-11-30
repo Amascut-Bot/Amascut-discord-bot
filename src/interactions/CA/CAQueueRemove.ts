@@ -29,6 +29,7 @@ export default class CAQueueRemove extends BotInteraction {
                         { name: '4K', value: '4k' },
                         { name: 'Perfect', value: 'perf' },
                         { name: 'GM Timer', value: 'gmtimer' },
+                        { name: 'Other CA', value: 'other' },
                     ))
             .addUserOption(option =>
                 option.setName('user')
@@ -38,7 +39,7 @@ export default class CAQueueRemove extends BotInteraction {
 
     async run(interaction: ChatInputCommandInteraction) {
         const selectedQueueType = interaction.options.getString('type', true);
-        if (selectedQueueType !== 'uo' && selectedQueueType !== '4k' && selectedQueueType !== 'perf' && selectedQueueType !== 'gmtimer') {
+        if (selectedQueueType !== 'uo' && selectedQueueType !== '4k' && selectedQueueType !== 'perf' && selectedQueueType !== 'gmtimer' && selectedQueueType !== 'other') {
             throw new Error(`Unknown CA queue type: ${selectedQueueType}`);
         }
         const queueType: CAQueueType = selectedQueueType;

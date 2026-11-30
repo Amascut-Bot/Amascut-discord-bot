@@ -4,7 +4,7 @@ import CAQueueHandler from '../../modules/CAQueueHandler';
 
 export default class Next4K extends BotInteraction {
     get name() {
-        return 'next_4k';
+        return 'next-4k';
     }
 
     get description() {
